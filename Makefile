@@ -53,8 +53,12 @@ clean:
 run: iso
 	qemu-system-i386 -cdrom myos.iso
 
+#Installation des sources 
+install:
+	sudo apt update && sudo apt install -y binutils-i686-linux-gnu gcc-i686-linux-gnu g++-i686-linux-gnu make grub2 xorriso clang-format
+
 # Règle pour tester le kernel directement avec QEMU
 run-kernel: $(KERNEL)
 	qemu-system-i386 -kernel $(KERNEL)
 
-.PHONY: all check iso clean run run-kernel
+.PHONY: all check iso clean run run-kernel install
